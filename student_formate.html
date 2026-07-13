@@ -1,0 +1,67 @@
+<!DOCTYPE html> <html> <head> <title>Student Form</title> </head> <body> <center>
+                           
+                    <h3><marquee behavior="alternate" scrollamount="5" bgcolor="#999999" size="5">[ Assignment 3 ] Made by Muhammad Shaheer Mirza</marquee></h3>
+
+                    <h3>Student Information Form :</h3>
+                        
+             <br>
+
+<input placeholder="Full Name" id="fullName">
+<br><br>
+
+<input placeholder="City" id="city">
+<br><br>
+
+<input placeholder="Short Introduction" id="intro">
+<br><br>
+
+<button onclick="formatInfo()">Enter</button>
+<button onclick="checkName()">Check Name</button>
+
+<hr>
+
+<p id="cleanName"></p>
+<p id="nameLength"></p>
+<p id="firstName"></p>
+<p id="upperName"></p>
+<p id="cityOutput"></p>
+<p id="updatedIntro"></p>
+<p id="first20"></p>
+<p id="checkResult"></p>
+
+</center> <script>
+
+function formatInfo() {
+
+    let fullName = document.getElementById("fullName").value
+    let city = document.getElementById("city").value
+    let intro = document.getElementById("intro").value
+
+    fullName = fullName.trim()
+
+    let nameLength = fullName.length
+    let spaceIndex = fullName.indexOf(" ")
+    let firstName
+
+    if (spaceIndex == -1) {
+        firstName = fullName } else {
+        firstName = fullName.slice(0, spaceIndex) }
+
+    let upperName = fullName.toUpperCase()
+    let lowerCity = city.toLowerCase()
+    let updatedIntro = intro.replaceAll("student", "developer")
+    let first20 = updatedIntro.substring(0, 20)
+
+    document.getElementById("cleanName").innerHTML = "<b>Clean Name:</b> " + fullName
+    document.getElementById("nameLength").innerHTML = "<b>Name Length:</b> " + nameLength
+    document.getElementById("firstName").innerHTML = "<b>First Name:</b> " + firstName
+    document.getElementById("upperName").innerHTML = "<b>Uppercase Name:</b> " + upperName
+    document.getElementById("cityOutput").innerHTML = "<b>City:</b> " + lowerCity
+    document.getElementById("updatedIntro").innerHTML = "<b>Updated Introduction:</b> " + updatedIntro
+    document.getElementById("first20").innerHTML = "<b>First 20 Characters:</b> " + first20   }
+
+function checkName() {
+    let fullName = document.getElementById("fullName").value.trim()
+    if (fullName.indexOf("Shaheer") != -1) { document.getElementById("checkResult").innerHTML = "<b>Shaheer is present in the name.</b>" } else { document.getElementById("checkResult").innerHTML = "<b>Shaheer is not present.</b>" } }
+
+</script> </body> </html>
